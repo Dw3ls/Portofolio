@@ -1,10 +1,11 @@
 // ---- Typing Effect ----
 const roles = [
-    'Cloud Computing Specialist',
-    'Fullstack & Backend Developer',
-    'Bangkit Academy 2024 Graduate',
-    'Informatics Student at UIN Sunan Kalijaga',
-    'GCP Diamond League Member (40k+ pts)',
+    'Cloud Computing & Backend Specialist',
+    'Fullstack & PWA Developer (Node.js & Hapi)',
+    'Bangkit Academy 2024 Graduate (Top 50 Capstone)',
+    'Coding Camp 2025 DBS Foundation (Top 3.9%)',
+    'Technical Operator Staff (Zero Downtime)',
+    'Creative & Digital Presentation Specialist',
 ];
 let roleIdx = 0, charIdx = 0, deleting = false;
 const typingEl = document.getElementById('typingText');

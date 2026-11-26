@@ -1104,6 +1104,90 @@ section {
     line-height: 1.65;
 }
 
+.timeline-bullets {
+    list-style: none;
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.timeline-bullets li {
+    font-size: 0.86rem;
+    color: var(--clr-muted);
+    line-height: 1.65;
+    position: relative;
+    padding-left: 1.35rem;
+}
+
+.timeline-bullets li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--clr-p1);
+    font-weight: 700;
+}
+
+.timeline-events-box {
+    margin-top: 0.85rem;
+    margin-bottom: 0.85rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+}
+
+.timeline-events-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--clr-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.timeline-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.event-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    background: var(--clr-card);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-text);
+}
+
+.event-chip span {
+    color: var(--clr-p4);
+    margin-left: 0.35rem;
+    font-weight: 700;
+}
+
+.timeline-badge-pill {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border-dark);
+    color: var(--clr-text);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
 .timeline-thumb {
     width: 100%;
     height: 140px;
