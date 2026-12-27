@@ -4,792 +4,1038 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+        try {
+            const savedScheme = localStorage.getItem("color-scheme");
+            if (savedScheme === "light" || savedScheme === "dark") {
+                document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+            }
+        } catch (e) {}
+    </script>
     <meta name="description"
-        content="Portfolio Abdullah Ridho Laksmana, Lulusan S1 Informatika UIN Sunan Kalijaga, Lulusan Bangkit Academy Cloud Computing Path 2024, dan Lulusan CodingCamp By DBS Frontend & Backend Path." />
-    <title>Abdullah Ridho Laksmana — Portfolio</title>
+        content="Portofolio Abdullah Ridho Laksmana, lulusan S1 Teknik Informatika UIN Sunan Kalijaga Yogyakarta. Cloud Computing (GCP), Fullstack Web Development, PWA client-side, dan operasional broadcast hybrid." />
+    <title>Abdullah Ridho Laksmana | Portfolio Cloud, Fullstack &amp; Broadcast</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-    <!-- External CSS -->
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
 
-    <!-- Animated Ambient Background Mesh -->
-    <div class="bg-mesh"></div>
-    <div class="bg-mesh-extra"><span></span><span></span></div>
+    <header class="site-header" id="navbar">
+        <nav class="nav-inner" aria-label="Navigasi utama">
+            <a href="#hero" class="nav-logo">Abdullah Ridho<span>.</span></a>
 
-    <!-- ===== NAVBAR ===== -->
-    <nav id="navbar">
-        <a href="#hero" class="nav-logo">ARL<span>.</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#gallery">Activities</a></li>
-            <li><a href="#education">Journey</a></li>
-            <li><a href="#contact" class="nav-cta">Contact Me</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Buka menu navigasi"
-            style="border: none; background: transparent;">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Profil</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#education">Pengalaman</a></li>
+                <li><a href="#gallery">Dokumentasi</a></li>
+                <li><a href="#contact" class="nav-cta">Hubungi Saya</a></li>
+            </ul>
 
-    <div class="wrapper">
+            <div class="nav-actions">
+                <button type="button" id="themeToggle" class="icon-btn theme-toggle" aria-label="Beralih ke mode gelap">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <span class="sr-only" id="themeToggleLabel">Beralih ke mode gelap</span>
+                </button>
 
-        <!-- ===== HERO ===== -->
-        <section id="hero">
-            <div class="hero-inner">
-                <!-- Left: Text -->
-                <div>
-                    <div class="hero-badge">
-                        <span></span> Available for Opportunities
-                    </div>
-                    <h1 class="hero-name">Abdullah<br />Ridho L.</h1>
-                    <div class="hero-typing-wrap">
-                        <span>I'm a </span><span class="hero-typing" id="typingText"></span><span class="cursor"></span>
-                    </div>
-                    <p class="hero-desc">
-                        Lulusan S1 Informatika UIN Sunan Kalijaga & Full Graduate Bangkit Academy 2024 (Top 50 Capstone) serta Coding Camp 2025 DBS Foundation (Top 3.9%). Berfokus pada Cloud Computing (GCP), RESTful API, PWA, dan 1+ tahun menangani produksi live-streaming broadcast dengan capaian zero downtime.
+                <button type="button" class="menu-toggle" id="hamburger" aria-expanded="false" aria-controls="navLinks"
+                    aria-label="Buka menu navigasi">
+                    <svg class="icon-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                    <span class="menu-toggle-label">Menu</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="hero" class="hero-section">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <p class="hero-kicker">Lulusan S1 Informatika UIN Sunan Kalijaga · Cloud, Fullstack &amp; Broadcast Operations</p>
+                    <h1 class="hero-title">Abdullah Ridho Laksmana</h1>
+                    <p class="hero-lead">
+                        Pengembang aplikasi web, PWA client-side, dan layanan RESTful API di Google Cloud Platform.
+                        Lulusan penuh Bangkit Academy 2024 (Top 50 Product Track Capstone) serta Coding Camp 2025 DBS
+                        Foundation (terpilih 1 dari 2.500 peserta dari 63.000+ pendaftar), dengan pengalaman operasional
+                        penyiaran hybrid kampus berskala 500+ peserta tanpa downtime.
                     </p>
+
                     <div class="hero-btns">
-                        <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i> View My Work</a>
-                        <a href="#gallery" class="btn-secondary"><i class="fas fa-camera"></i> Documentation</a>
+                        <a href="#projects" class="btn-primary">Lihat 7 Proyek Pilihan</a>
+                        <button type="button" class="btn-secondary" data-copy-email="abdullahridho1034@gmail.com">
+                            <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span class="copy-btn-text">Salin Email</span>
+                        </button>
                     </div>
-                    <div class="hero-socials">
-                        <a href="https://www.linkedin.com/in/abdullahridho" target="_blank" title="LinkedIn"
-                            aria-label="Profil LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/Dw3ls" target="_blank" title="GitHub" aria-label="Profil GitHub"><i
-                                class="fab fa-github"></i></a>
-                        <a href="mailto:abdullahridho1034@gmail.com" title="Email" aria-label="Kirim Email"><i
-                                class="fas fa-envelope"></i></a>
+                    <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+                    <div class="hero-links" aria-label="Tautan profil langsung">
+                        <a href="https://github.com/Dw3ls" target="_blank" rel="noopener noreferrer" class="text-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                            <span>github.com/Dw3ls</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/abdullahridho" target="_blank" rel="noopener noreferrer"
+                            class="text-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>linkedin.com/in/abdullahridho</span>
+                        </a>
+                        <a href="mailto:abdullahridho1034@gmail.com" class="text-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <span>abdullahridho1034@gmail.com</span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Right: Avatar Photo -->
-                <div class="hero-visual">
-                    <div class="hero-avatar-wrap">
-                        <div class="hero-avatar-ring">
-                            <div class="hero-avatar-ring-inner"></div>
+                <figure class="hero-figure">
+                    <div class="hero-portrait-frame">
+                        <img src="img/profile.jpg" alt="Potret Abdullah Ridho Laksmana" width="576" height="1024"
+                            fetchpriority="high" decoding="async" class="hero-portrait-img" />
+                    </div>
+                    <figcaption class="hero-figcaption">
+                        <span class="caption-primary">Yogyakarta &amp; Indramayu, Indonesia</span>
+                        <span class="caption-secondary mono">GCP Skills Boost Diamond · 40.575 Poin</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="container">
+                <div class="ledger-strip" role="region" aria-label="Ringkasan capaian terverifikasi">
+                    <div class="ledger-item">
+                        <span class="ledger-num mono" data-count="40575">40.575</span>
+                        <span class="ledger-label">Poin Google Cloud Skills Boost (Diamond League)</span>
+                    </div>
+                    <div class="ledger-item">
+                        <span class="ledger-num mono">7</span>
+                        <span class="ledger-label">Repositori Proyek Publik &amp; Aplikasi Live</span>
+                    </div>
+                    <div class="ledger-item">
+                        <span class="ledger-num mono">1.810+</span>
+                        <span class="ledger-label">Jam Pelatihan Intensif Bangkit Google &amp; DBS Foundation</span>
+                    </div>
+                    <div class="ledger-item">
+                        <span class="ledger-num mono">500+</span>
+                        <span class="ledger-label">Kapasitas Peserta Siaran Hybrid dengan Zero Downtime</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-band">
+            <div class="container about-layout">
+                <div class="about-rail">
+                    <h2 class="section-title">Profil &amp; Latar Belakang</h2>
+                    <p class="section-intro">
+                        Menggabungkan pengembangan perangkat lunak, infrastruktur cloud, operasional siaran langsung,
+                        serta tata letak materi visual secara terstruktur.
+                    </p>
+
+                    <dl class="fact-list">
+                        <div class="fact-row">
+                            <dt>Domisili</dt>
+                            <dd>Yogyakarta / Indramayu, Indonesia</dd>
                         </div>
-                        <div class="hero-avatar">
-                            <img src="img/profile.jpg" alt="Abdullah Ridho Laksmana" class="hero-avatar-img" />
+                        <div class="fact-row">
+                            <dt>Pendidikan</dt>
+                            <dd>S1 Teknik Informatika, UIN Sunan Kalijaga</dd>
                         </div>
-                        <div class="hero-float-badge hfb1">
-                            <i class="fab fa-google" style="color:var(--clr-p1);"></i>
-                            <div>
-                                <div style="font-weight:700;font-size:0.75rem;">Bangkit Graduate</div>
-                                <div style="color:var(--clr-muted);font-size:0.68rem;">2024 Batch 2</div>
-                            </div>
+                        <div class="fact-row">
+                            <dt>NIM</dt>
+                            <dd class="mono">22106050009</dd>
                         </div>
-                        <div class="hero-float-badge hfb2">
-                            <i class="fas fa-cloud" style="color:var(--clr-p4);"></i>
-                            <div>
-                                <div style="font-weight:700;font-size:0.75rem;">GCP Diamond</div>
-                                <div style="color:var(--clr-muted);font-size:0.68rem;">40,575 pts</div>
-                            </div>
+                        <div class="fact-row">
+                            <dt>Repositori</dt>
+                            <dd><a href="https://github.com/Dw3ls" target="_blank" rel="noopener noreferrer"
+                                    class="inline-link mono">github.com/Dw3ls</a></dd>
                         </div>
-                        <div class="hero-float-badge hfb3">
-                            <i class="fas fa-code" style="color:var(--clr-p3);"></i>
-                            <div>
-                                <div style="font-weight:700;font-size:0.75rem;">Cloud Specialist</div>
-                                <div style="color:var(--clr-muted);font-size:0.68rem;">Backend & DevOps</div>
-                            </div>
+                    </dl>
+                </div>
+
+                <div class="about-body reveal">
+                    <p>
+                        Saya membangun aplikasi web responsif, Progressive Web Apps (PWA) client-side, dan RESTful API
+                        menggunakan HTML5, CSS3, JavaScript (ES6+), TypeScript, Node.js, Hapi Framework, Express.js,
+                        React, Next.js, serta Google Cloud Platform (GCP). Selama mengikuti Bangkit Academy 2024 dan
+                        Coding Camp 2025 DBS Foundation, saya membiasakan kerja kolaboratif melalui Git dan GitHub
+                        dengan perhatian pada keandalan layanan (DevOps dan SRE).
+                    </p>
+                    <p>
+                        Di luar pengembangan perangkat lunak, saya bekerja selama satu tahun sebagai Technical Operator
+                        Staff di Fakultas Sains dan Teknologi UIN Sunan Kalijaga Yogyakarta. Saya mengoperasikan siaran
+                        hybrid dan full-online menggunakan vMix, OBS Studio, Zoom, perangkat suara, serta sistem kamera
+                        untuk konferensi dan sosialisasi berskala 500+ peserta dengan catatan zero downtime.
+                    </p>
+                    <p>
+                        Saya juga menerima pekerjaan lepas untuk merancang slide presentasi interaktif (PowerPoint dan
+                        Canva), membantu riset materi dan penyajian data, membuat infografis, menyunting foto, serta
+                        merapikan format dokumen akademik maupun profesional agar akurat dan siap pakai.
+                    </p>
+
+                    <div class="pillars-list">
+                        <div class="pillar-item">
+                            <h3 class="pillar-title">Arsitektur Cloud &amp; Backend</h3>
+                            <p>Merancang dan men-deploy layanan berbasis container di GCP (Cloud Run, Cloud Build, Cloud
+                                Storage), membangun RESTful API (Node.js, Hapi, Express), serta menerapkan prinsip SRE
+                                dan DevOps.</p>
+                        </div>
+                        <div class="pillar-item">
+                            <h3 class="pillar-title">Operasional Broadcast &amp; Audio-Visual</h3>
+                            <p>Mengintegrasikan perangkat keras audio-visual dengan perangkat lunak siaran (vMix, OBS,
+                                Zoom) untuk konferensi internasional dan acara fakultas dengan penanganan kendala
+                                real-time.</p>
+                        </div>
+                        <div class="pillar-item">
+                            <h3 class="pillar-title">Desain Presentasi &amp; Dokumen Presisi</h3>
+                            <p>Menyusun slide presentasi PowerPoint dan Canva, infografis informatif, penyuntingan foto,
+                                serta perapihan format dokumen untuk kebutuhan akademik maupun kerja.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===== STATS BAR ===== -->
-        <div class="stats-bar">
-            <div class="stats-inner">
-                <div class="stat-item reveal">
-                    <span class="stat-num" data-count="40575">0</span>
-                    <span class="stat-label">GCP Points (Diamond)</span>
+        <section id="skills" class="section-band section-surface">
+            <div class="container">
+                <div class="section-header-inline">
+                    <h2 class="section-title">Matriks Keahlian &amp; Perangkat Kerja</h2>
+                    <p class="section-intro">Dikelompokkan berdasarkan peran yang saya kerjakan pada proyek GitHub,
+                        pelatihan intensif, dan operasional harian.</p>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.1s">
-                    <span class="stat-num">6+</span>
-                    <span class="stat-label">GitHub Projects</span>
+
+                <div class="spec-table reveal">
+                    <div class="spec-row">
+                        <h3 class="spec-heading">Cloud &amp; Infrastruktur</h3>
+                        <ul class="spec-tags">
+                            <li>Google Cloud Platform</li>
+                            <li>Cloud Run</li>
+                            <li>Cloud Build</li>
+                            <li>Cloud Storage</li>
+                            <li>Docker</li>
+                            <li>DevSecOps &amp; SRE</li>
+                            <li>Cloud Observability</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-row">
+                        <h3 class="spec-heading">Backend &amp; Data</h3>
+                        <ul class="spec-tags">
+                            <li>Node.js</li>
+                            <li>Hapi Framework</li>
+                            <li>Express.js</li>
+                            <li>RESTful API</li>
+                            <li>Supabase (PostgreSQL)</li>
+                            <li>SQLite / LibSQL</li>
+                            <li>JWT Auth</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-row">
+                        <h3 class="spec-heading">Frontend &amp; Client-Side PWA</h3>
+                        <ul class="spec-tags">
+                            <li>React 19</li>
+                            <li>Next.js</li>
+                            <li>TypeScript</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Tailwind CSS</li>
+                            <li>OpenCV.js (WASM &amp; Web Worker)</li>
+                            <li>IndexedDB (Dexie)</li>
+                            <li>Progressive Web Apps (PWA)</li>
+                            <li>Vue.js</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-row">
+                        <h3 class="spec-heading">Broadcast, Kreatif &amp; Riset</h3>
+                        <ul class="spec-tags">
+                            <li>vMix &amp; OBS Studio</li>
+                            <li>Multicamera &amp; Audio Routing</li>
+                            <li>PowerPoint &amp; Canva</li>
+                            <li>Infografis &amp; Photo Retouching</li>
+                            <li>Git &amp; GitHub</li>
+                            <li>SmartPLS &amp; SPSS</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.2s">
-                    <span class="stat-num">6+</span>
-                    <span class="stat-label">Certifications</span>
+            </div>
+        </section>
+
+        <section id="projects" class="section-band">
+            <div class="container">
+                <div class="projects-header">
+                    <div>
+                        <h2 class="section-title">Proyek Terpilih</h2>
+                        <p class="section-intro">Tujuh proyek publik dari repositori GitHub dan program capstone. Gunakan
+                            filter kategori atau pencarian untuk menelusuri teknologi tertentu.</p>
+                    </div>
                 </div>
-                <div class="stat-item reveal" style="transition-delay:0.3s">
-                    <span class="stat-num">2024</span>
-                    <span class="stat-label">Bangkit Graduate</span>
+
+                <div class="projects-toolbar">
+                    <div class="filter-group" role="group" aria-label="Filter kategori proyek">
+                        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Semua (7)</button>
+                        <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Fullstack &amp; Web (5)</button>
+                        <button type="button" class="filter-btn" data-filter="cloud-backend" aria-pressed="false">Cloud &amp; API (3)</button>
+                        <button type="button" class="filter-btn" data-filter="pwa" aria-pressed="false">Client-Side PWA (1)</button>
+                    </div>
+
+                    <div class="project-search-wrap">
+                        <label for="projectSearch" class="project-search-label">Cari proyek</label>
+                        <div class="search-input-box">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="search" id="projectSearch" class="project-search-input"
+                                placeholder="Contoh: OpenCV, Cloud Run, Supabase..." autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+
+                <p id="projectResultStatus" class="project-result-status mono" aria-live="polite">Menampilkan 7 dari 7 proyek.</p>
+
+                <div class="projects-layout" id="projectsGrid">
+                    <article class="project-item project-flagship reveal" data-category="fullstack pwa"
+                        data-search="docscan web pemindai dokumen pdf opencv wasm web worker indexeddb dexie pwa react 19 typescript vite 6 pdf-lib offline client-side">
+                        <div class="flagship-main">
+                            <p class="project-meta mono">Proyek Terbaru · Client-Side WebAssembly PWA</p>
+                            <h3 class="project-title flagship-title">DocScan Web: Pemindai Dokumen ke PDF di Browser</h3>
+                            <p class="project-desc">
+                                Aplikasi pemindai dokumen yang berjalan 100% di browser klien tanpa unggah file ke
+                                server, tanpa login, dan tanpa watermark. Memuat OpenCV.js 4.10.0 WebAssembly di dalam
+                                Web Worker untuk deteksi otomatis empat sudut kertas dan koreksi perspektif, penyimpanan
+                                lokal IndexedDB (Dexie) dengan fitur urungkan, serta ekspor PDF multi-halaman ukuran A4
+                                atau Auto-Fit.
+                            </p>
+                            <ul class="tech-list" aria-label="Teknologi DocScan Web">
+                                <li>React 19</li>
+                                <li>TypeScript</li>
+                                <li>Vite 6</li>
+                                <li>OpenCV.js WASM</li>
+                                <li>Web Worker</li>
+                                <li>IndexedDB (Dexie)</li>
+                                <li>pdf-lib</li>
+                                <li>PWA</li>
+                            </ul>
+                            <div class="project-actions">
+                                <a href="https://docscan-web.vercel.app" target="_blank" rel="noopener noreferrer"
+                                    class="btn-primary">
+                                    <span>Buka Aplikasi Live</span>
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/Dw3ls/docscan-web" target="_blank" rel="noopener noreferrer"
+                                    class="btn-secondary">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    </svg>
+                                    <span>Lihat Kode GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <aside class="flagship-specs" aria-label="Sorotan teknis DocScan Web">
+                            <div class="flagship-spec-item">
+                                <span class="spec-label mono">Arsitektur Privasi</span>
+                                <p>Pemrosesan citra 100% lokal di perangkat klien tanpa pengiriman dokumen ke server eksternal.</p>
+                            </div>
+                            <div class="flagship-spec-item">
+                                <span class="spec-label mono">Pipeline WebAssembly</span>
+                                <p>OpenCV 4.10.0 WASM dijalankan via Web Worker antrean FIFO dengan manajemen memori MatScope.</p>
+                            </div>
+                            <div class="flagship-spec-item">
+                                <span class="spec-label mono">Penyimpanan &amp; Ekspor</span>
+                                <p>Persistensi dokumen offline menggunakan IndexedDB (Dexie), PWA Service Worker, dan generator pdf-lib.</p>
+                            </div>
+                        </aside>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="fullstack cloud-backend"
+                        data-search="wisatapas rekomendasi destinasi wisata indonesia coding camp 2025 dbs cc25-cf197 javascript es6 webpack leaflet supabase jwt fastapi tensorflow machine learning">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Capstone Coding Camp 2025 DBS · Skor 95,6/100 (Tim CC25-CF197)</p>
+                            <h3 class="project-title">WisataPas: Rekomendasi Destinasi Wisata Indonesia</h3>
+                            <p class="project-desc">
+                                Platform web pencarian dan rekomendasi destinasi wisata di Indonesia menggunakan model
+                                Machine Learning. Mencakup pencarian berbasis preferensi, peta lokasi interaktif
+                                Leaflet.js, penyimpanan destinasi favorit, autentikasi JWT, serta integrasi API
+                                serverless.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi WisataPas">
+                                <li>JavaScript (ES6+)</li>
+                                <li>Webpack</li>
+                                <li>Leaflet.js</li>
+                                <li>Supabase &amp; JWT</li>
+                                <li>FastAPI / TensorFlow</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://github.com/WisataPas" target="_blank" rel="noopener noreferrer"
+                                    class="project-text-link">Organisasi GitHub</a>
+                                <a href="https://github.com/WisataPas/WisataPas_Frontend" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Repo Frontend</a>
+                                <a href="https://github.com/WisataPas/WisataPas_Backend" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Repo Backend</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="cloud-backend"
+                        data-search="dentifycare bangkit academy 2024 top 50 capstone kesehatan gigi gcp google cloud platform cloud run cloud build cloud storage docker">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Top 50 Product Track Capstone · Bangkit Academy 2024</p>
+                            <h3 class="project-title">DentifyCare: Infrastruktur Cloud Layanan Kesehatan Gigi</h3>
+                            <p class="project-desc">
+                                Aplikasi mobile kesehatan gigi yang menghubungkan co-asisten dokter gigi dengan pasien.
+                                Berperan sebagai Cloud Computing Lead dalam mengemas container Docker, mengotomasi
+                                pipeline Cloud Build, mengelola model ML di Cloud Storage, dan men-deploy API di Cloud
+                                Run.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi DentifyCare">
+                                <li>Google Cloud Platform</li>
+                                <li>Cloud Run</li>
+                                <li>Cloud Build</li>
+                                <li>Cloud Storage</li>
+                                <li>Docker</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Dentifycare/Dentifycare-Cloud-Computing" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Repo Cloud GitHub</a>
+                                <a href="https://youtu.be/NMxorV-4k3U" target="_blank" rel="noopener noreferrer"
+                                    class="project-text-link">Tonton Video Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="fullstack"
+                        data-search="interactive family tree app silsilah pohon keluarga kekerabatan nextjs 14 typescript react flow tailwind sqlite libsql supabase vercel live">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Aplikasi Live · Visualisasi Graf</p>
+                            <h3 class="project-title">Interactive Family Tree App</h3>
+                            <p class="project-desc">
+                                Aplikasi web visualisasi silsilah keluarga lintas generasi menggunakan graf interaktif
+                                React Flow dan kalkulator hubungan kekerabatan otomatis, didukung penyimpanan lokal
+                                SQLite/LibSQL maupun sinkronisasi Supabase.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi Interactive Family Tree App">
+                                <li>Next.js 14</li>
+                                <li>TypeScript</li>
+                                <li>React Flow</li>
+                                <li>Tailwind CSS</li>
+                                <li>SQLite / LibSQL</li>
+                                <li>Supabase</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://family-tree-app-king-aoi.vercel.app" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Buka Aplikasi Live</a>
+                                <a href="https://github.com/Dw3ls/family-tree-app" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Kode GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="fullstack"
+                        data-search="busana single-brand apparel e-commerce toko daring nextjs 16 react 19 typescript tailwind v4 supabase zustand">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Fullstack E-Commerce · Next.js 16</p>
+                            <h3 class="project-title">BUSANA: Single-Brand Apparel E-Commerce</h3>
+                            <p class="project-desc">
+                                Toko daring busana satu merek dengan penjelajahan katalog produk responsif, pengelolaan
+                                state keranjang belanja menggunakan Zustand, serta autentikasi dan basis data Supabase.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi BUSANA">
+                                <li>Next.js 16</li>
+                                <li>React 19</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS v4</li>
+                                <li>Supabase</li>
+                                <li>Zustand</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Dw3ls/e-commers_single_brand" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Kode GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="fullstack"
+                        data-search="modern news portal berita ssr server-side rendering nextjs 16 react 19 typescript tailwind v4 supabase tiptap editor sanitize-html">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Portal Berita · Server-Side Rendering</p>
+                            <h3 class="project-title">Modern News Portal</h3>
+                            <p class="project-desc">
+                                Portal berita web dengan render halaman server-side (SSR) Next.js, penyuntingan artikel
+                                menggunakan TipTap Rich Text Editor, sanitasi HTML, dukungan tema gelap/terang, dan basis
+                                data Supabase.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi Modern News Portal">
+                                <li>Next.js 16</li>
+                                <li>React 19</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS v4</li>
+                                <li>Supabase</li>
+                                <li>TipTap Editor</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Dw3ls/News-web" target="_blank" rel="noopener noreferrer"
+                                    class="project-text-link">Kode GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-item project-card reveal" data-category="cloud-backend"
+                        data-search="express rest api backend service nodejs expressjs cors javascript">
+                        <div class="project-card-top">
+                            <p class="project-meta mono">Layanan Backend · REST API</p>
+                            <h3 class="project-title">Express REST API Service</h3>
+                            <p class="project-desc">
+                                Layanan backend RESTful API modular menggunakan Node.js dan Express.js dengan
+                                konfigurasi CORS, parsing payload JSON, dan pemisahan endpoint untuk integrasi aplikasi
+                                klien.
+                            </p>
+                        </div>
+                        <div class="project-card-bottom">
+                            <ul class="tech-list" aria-label="Teknologi Express REST API Service">
+                                <li>Node.js</li>
+                                <li>Express.js</li>
+                                <li>REST API</li>
+                                <li>CORS</li>
+                                <li>JavaScript</li>
+                            </ul>
+                            <div class="project-links-row">
+                                <a href="https://github.com/Dw3ls/express-main" target="_blank"
+                                    rel="noopener noreferrer" class="project-text-link">Kode GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div id="projectsEmptyState" class="empty-state" hidden>
+                    <h3>Tidak ada proyek yang cocok</h3>
+                    <p id="projectsEmptyText">Belum ada proyek dengan kata kunci atau filter yang dipilih. Coba kata
+                        kunci lain atau tampilkan kembali seluruh daftar proyek.</p>
+                    <button type="button" id="resetProjectsFilter" class="btn-secondary">Tampilkan Semua Proyek</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section-band section-surface">
+            <div class="container">
+                <div class="section-header-inline">
+                    <h2 class="section-title">Pengalaman, Pendidikan &amp; Sertifikasi</h2>
+                    <p class="section-intro">Riwayat kerja operasional broadcast, program pelatihan intensif, layanan
+                        lepas, studi sarjana, dan sertifikasi yang telah diverifikasi.</p>
+                </div>
+
+                <div class="runsheet-list">
+                    <article class="runsheet-row reveal">
+                        <div class="runsheet-time">
+                            <span class="runsheet-date mono">Agt 2025 - Agt 2026</span>
+                            <span class="runsheet-meta">1 Tahun · On-Site &amp; Hybrid</span>
+                            <span class="status-tag">Zero Downtime</span>
+                        </div>
+                        <div class="runsheet-content">
+                            <h3 class="runsheet-title">Technical Operator Staff &amp; Broadcast Tech</h3>
+                            <p class="runsheet-org">UIN Sunan Kalijaga Yogyakarta</p>
+
+                            <div class="events-ledger" aria-label="Daftar acara produksi yang ditangani">
+                                <span class="events-label mono">Acara yang ditangani:</span>
+                                <ul class="event-chips">
+                                    <li>SOMPEM FST 2025 <span>(500+ peserta)</span></li>
+                                    <li>The 7th ICSE 2025 <span>(100+ peserta)</span></li>
+                                    <li>The 4th ISP 2025 <span>(25+ internasional)</span></li>
+                                    <li>The 5th ISP 2026 <span>(25+ internasional)</span></li>
+                                    <li>Dies Natalis ke-22 FST 2026 <span>(150+ peserta)</span></li>
+                                    <li>Workshop Internal FST 2026 <span>(50+ peserta)</span></li>
+                                </ul>
+                            </div>
+
+                            <ul class="runsheet-bullets">
+                                <li>Menjalankan penyiaran live-streaming hybrid dan full-online untuk agenda tingkat
+                                    fakultas dan universitas menggunakan vMix, OBS Studio, Zoom, dan sistem kamera.</li>
+                                <li>Menghubungkan perangkat lunak siaran dengan perangkat keras (sound system, capture
+                                    card, audio mixer, PC broadcast, dan wireless devices) sehingga acara berjalan tanpa
+                                    downtime.</li>
+                                <li>Bekerja sama dengan Show Director untuk menyelaraskan isyarat teknis sesuai rundown
+                                    dan menangani kendala langsung dalam hitungan menit.</li>
+                            </ul>
+
+                            <button type="button" class="runsheet-thumb-btn" data-lightbox-index="0"
+                                aria-label="Buka foto dokumentasi operasional live-streaming">
+                                <img src="img/broadcast-tech.jpg" alt="Operasional perangkat live-streaming di ruang acara"
+                                    width="1024" height="575" loading="lazy" decoding="async" class="runsheet-thumb" />
+                                <span class="thumb-caption-bar mono">Lihat foto dokumentasi penuh</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="runsheet-row reveal">
+                        <div class="runsheet-time">
+                            <span class="runsheet-date mono">Feb 2025 - Jul 2025</span>
+                            <span class="runsheet-meta">6 Bulan · 910 Jam</span>
+                            <span class="status-tag">Top 3,9%</span>
+                        </div>
+                        <div class="runsheet-content">
+                            <h3 class="runsheet-title">Front End-Back End Cohort</h3>
+                            <p class="runsheet-org">Coding Camp powered by DBS Foundation · Jarak Jauh</p>
+                            <ul class="runsheet-bullets">
+                                <li>Terpilih sebagai 1 dari 2.500 peserta dari 63.000+ pendaftar (374 universitas) dan
+                                    lulus penuh dengan total 910 jam pelatihan.</li>
+                                <li>Menyelesaikan 371 jam kurikulum Front-End dan Back-End: HTML5, CSS3, JavaScript
+                                    (ES6+), Git/GitHub, Web Storage, RESTful API Node.js dan Hapi, Web APIs, serta PWA.</li>
+                                <li>Mengerjakan Capstone Project selama 250 jam dengan nilai 95,6/100 membangun aplikasi
+                                    rekomendasi destinasi wisata <a href="https://github.com/WisataPas" target="_blank"
+                                        rel="noopener noreferrer" class="inline-link">WisataPas</a>.</li>
+                                <li>Menuntaskan 289 jam pelatihan soft skills dan pengembangan karier dengan nilai
+                                    93,2/100 (komunikasi kerja, networking, finansial, dan bahasa Inggris).</li>
+                            </ul>
+
+                            <button type="button" class="runsheet-thumb-btn" data-lightbox-index="8"
+                                aria-label="Buka foto tim capstone WisataPas">
+                                <img src="img/wisatapas-team.jpg" alt="Tim pengembang capstone WisataPas Coding Camp 2025"
+                                    width="1024" height="768" loading="lazy" decoding="async" class="runsheet-thumb" />
+                                <span class="thumb-caption-bar mono">Lihat foto tim WisataPas</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="runsheet-row reveal">
+                        <div class="runsheet-time">
+                            <span class="runsheet-date mono">Sep 2024 - Feb 2025</span>
+                            <span class="runsheet-meta">6 Bulan · 900+ Jam</span>
+                            <span class="status-tag">Top 50 Capstone</span>
+                        </div>
+                        <div class="runsheet-content">
+                            <h3 class="runsheet-title">Cloud Computing Cohort</h3>
+                            <p class="runsheet-org">Bangkit Academy led by Google, Tokopedia, Gojek, &amp; Traveloka ·
+                                Student ID <span class="mono">C548B4NY0034</span></p>
+                            <ul class="runsheet-bullets">
+                                <li>Lulus penuh dari pelatihan intensif lebih dari 900 jam yang diselenggarakan Google
+                                    dengan spesialisasi Cloud Computing.</li>
+                                <li>Membangun dan men-deploy RESTful API serta container cloud-native menggunakan Google
+                                    Cloud Platform (Cloud Run, Cloud Build, Cloud Storage), Docker, dan Node.js.</li>
+                                <li>Menyelesaikan Capstone Project 212 jam <a
+                                        href="https://github.com/Dentifycare/Dentifycare-Cloud-Computing"
+                                        target="_blank" rel="noopener noreferrer" class="inline-link">DentifyCare</a>
+                                    yang masuk Top 50 Product Track Capstone Team dengan praktik DevOps, SRE, dan
+                                    penerapan model Machine Learning.</li>
+                            </ul>
+
+                            <button type="button" class="runsheet-thumb-btn" data-lightbox-index="9"
+                                aria-label="Buka foto tim capstone Bangkit Academy">
+                                <img src="img/bangkit-team.jpg" alt="Koordinasi daring tim capstone Bangkit Academy 2024"
+                                    width="1024" height="630" loading="lazy" decoding="async" class="runsheet-thumb" />
+                                <span class="thumb-caption-bar mono">Lihat foto tim Bangkit</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="runsheet-row reveal">
+                        <div class="runsheet-time">
+                            <span class="runsheet-date mono">2024 - Sekarang</span>
+                            <span class="runsheet-meta">Independen</span>
+                            <span class="status-tag">Freelance</span>
+                        </div>
+                        <div class="runsheet-content">
+                            <h3 class="runsheet-title">Freelance Creative &amp; Digital Specialist</h3>
+                            <p class="runsheet-org">Layanan Klien Akademik &amp; Profesional</p>
+                            <ul class="runsheet-bullets">
+                                <li>Menyusun dan mendesain slide presentasi interaktif (PowerPoint dan Canva) dengan
+                                    tata letak rapi untuk kebutuhan akademik maupun kerja.</li>
+                                <li>Membantu riset materi, pengolahan dan penyajian data, serta perapihan format dokumen
+                                    (<em>formatting</em>) secara akurat sesuai pedoman.</li>
+                                <li>Membuat infografis, penyuntingan foto (<em>photo editing/retouching</em>), dan aset
+                                    visual dengan pengelolaan beberapa proyek secara paralel (<em>multitasking</em>).</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="runsheet-row reveal">
+                        <div class="runsheet-time">
+                            <span class="runsheet-date mono">2022 - 2026</span>
+                            <span class="runsheet-meta">S1 · Lulus</span>
+                            <span class="status-tag">NIM 22106050009</span>
+                        </div>
+                        <div class="runsheet-content">
+                            <h3 class="runsheet-title">Sarjana Teknik Informatika (S1)</h3>
+                            <p class="runsheet-org">UIN Sunan Kalijaga Yogyakarta, Fakultas Sains dan Teknologi</p>
+                            <ul class="runsheet-bullets">
+                                <li>Skripsi: Evaluasi E-Learning Dicoding Academy menggunakan Model DeLone &amp; McLean
+                                    dengan analisis struktural SmartPLS dan SPSS.</li>
+                                <li>Aktif pada kegiatan komputasi awan, komunitas pengembang kampus, dan tim operasional
+                                    broadcast fakultas.</li>
+                            </ul>
+
+                            <button type="button" class="runsheet-thumb-btn runsheet-thumb-portrait"
+                                data-lightbox-index="7" aria-label="Buka foto wisuda S1 UIN Sunan Kalijaga">
+                                <img src="img/wisuda-uin.jpg" alt="Wisuda S1 Teknik Informatika UIN Sunan Kalijaga"
+                                    width="682" height="1024" loading="lazy" decoding="async"
+                                    class="runsheet-thumb runsheet-thumb-top" />
+                                <span class="thumb-caption-bar mono">Lihat foto wisuda</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="credentials-block">
+                    <h3 class="subsection-title">Sertifikasi &amp; Pencapaian Terverifikasi</h3>
+                    <div class="cert-ledger-grid">
+                        <article class="cert-item">
+                            <span class="cert-status mono">Diamond</span>
+                            <h4 class="cert-title">GCP Diamond League</h4>
+                            <p class="cert-issuer">Google Cloud Skills Boost · 40.575 Poin</p>
+                        </article>
+                        <article class="cert-item">
+                            <span class="cert-status mono">Lulus Penuh</span>
+                            <h4 class="cert-title">Coding Camp 2025 Completion</h4>
+                            <p class="cert-issuer">DBS Foundation · Front End-Back End Cohort (910 Jam)</p>
+                        </article>
+                        <article class="cert-item">
+                            <span class="cert-status mono">Lulus Penuh</span>
+                            <h4 class="cert-title">Bangkit Academy 2024 Completion</h4>
+                            <p class="cert-issuer">Google, GoTo, Traveloka · Cloud Computing Path</p>
+                        </article>
+                        <article class="cert-item">
+                            <span class="cert-status mono">Terverifikasi</span>
+                            <h4 class="cert-title">Cloud Run Application Development</h4>
+                            <p class="cert-issuer">Google Cloud · Desember 2024</p>
+                        </article>
+                        <article class="cert-item">
+                            <span class="cert-status mono">Terverifikasi</span>
+                            <h4 class="cert-title">Google Cloud DevSecOps</h4>
+                            <p class="cert-issuer">Google Cloud Skills Boost</p>
+                        </article>
+                        <article class="cert-item">
+                            <span class="cert-status mono">Terverifikasi</span>
+                            <h4 class="cert-title">Cloud Observability &amp; Monitoring</h4>
+                            <p class="cert-issuer">Google Cloud Skills Boost</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section-band">
+            <div class="container">
+                <div class="section-header-inline">
+                    <h2 class="section-title">Dokumentasi Kegiatan</h2>
+                    <p class="section-intro">Klik foto mana saja untuk melihat ukuran penuh beserta keterangannya.</p>
+                </div>
+
+                <div class="gallery-editorial-grid">
+                    <figure class="gallery-item gallery-span-wide reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="0"
+                            aria-label="Buka foto ukuran penuh: Operasional Live-Streaming">
+                            <img src="img/broadcast-tech.jpg" alt="Operasional live-streaming dan perangkat audio-visual"
+                                width="1024" height="575" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Technical Operator</span>
+                            <h3 class="gallery-title">Operasional Live-Streaming</h3>
+                            <p class="gallery-desc">Eksekusi produksi penyiaran hybrid menggunakan OBS/vMix dan perangkat
+                                audio-visual di lingkungan FST UIN Sunan Kalijaga.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="1"
+                            aria-label="Buka foto ukuran penuh: Sesi Pemrograman &amp; Persiapan Sistem">
+                            <img src="img/coding-session.jpg" alt="Sesi pemrograman dan persiapan sistem di depan laptop"
+                                width="1024" height="575" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Pengembangan</span>
+                            <h3 class="gallery-title">Sesi Pemrograman &amp; Persiapan Sistem</h3>
+                            <p class="gallery-desc">Sesi pengerjaan proyek pengembangan aplikasi web dan persiapan teknis
+                                kegiatan operasional.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="2"
+                            aria-label="Buka foto ukuran penuh: Koordinasi Siaran &amp; Perangkat Ruang Kontrol">
+                            <img src="img/lab-coordination.jpg" alt="Koordinasi siaran dan pemantauan perangkat ruang kontrol"
+                                width="1024" height="575" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Koordinasi Teknis</span>
+                            <h3 class="gallery-title">Koordinasi Siaran &amp; Perangkat Ruang Kontrol</h3>
+                            <p class="gallery-desc">Koordinasi langsung bersama tim acara dan pemantauan perangkat siaran
+                                selama kegiatan berlangsung.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="3"
+                            aria-label="Buka foto ukuran penuh: Kebersamaan Mahasiswa FST UIN Sunan Kalijaga">
+                            <img src="img/fst-community.jpg" alt="Kebersamaan mahasiswa di Fakultas Sains dan Teknologi UIN Sunan Kalijaga"
+                                width="1024" height="575" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Lingkungan Kampus</span>
+                            <h3 class="gallery-title">Kebersamaan Mahasiswa FST UIN Sunan Kalijaga</h3>
+                            <p class="gallery-desc">Dokumentasi kebersamaan bersama rekan mahasiswa dan panitia kegiatan
+                                di gedung Fakultas Sains dan Teknologi.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="4"
+                            aria-label="Buka foto ukuran penuh: Forum Akademik Bersama Dosen &amp; Mahasiswa">
+                            <img src="img/academic-seminar.jpg" alt="Foto bersama dosen dan rekan di ruang pertemuan fakultas"
+                                width="1024" height="576" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Kegiatan Fakultas</span>
+                            <h3 class="gallery-title">Forum Akademik Bersama Dosen &amp; Mahasiswa</h3>
+                            <p class="gallery-desc">Dokumentasi bersama jajaran dosen dan rekan tim kegiatan di ruang
+                                pertemuan fakultas.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="5"
+                            aria-label="Buka foto ukuran penuh: Tim Operasional Acara Resmi Auditorium">
+                            <img src="img/auditorium-event.jpg" alt="Tim operasional acara resmi di auditorium kampus"
+                                width="1024" height="682" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Acara Kampus</span>
+                            <h3 class="gallery-title">Tim Operasional Acara Resmi Auditorium</h3>
+                            <p class="gallery-desc">Dokumentasi bersama rekan kepanitiaan dan tim teknis pada acara
+                                resmi di auditorium kampus.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-std reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="6"
+                            aria-label="Buka foto ukuran penuh: Kebersamaan Berbusana Adat &amp; Batik">
+                            <img src="img/cultural-event.jpg" alt="Dokumentasi kegiatan kampus berbusana adat dan batik"
+                                width="1024" height="575" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Kegiatan Kampus</span>
+                            <h3 class="gallery-title">Kebersamaan Berbusana Adat &amp; Batik</h3>
+                            <p class="gallery-desc">Kebersamaan bersama rekan kegiatan kampus dalam balutan busana
+                                tradisional dan batik.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-portrait reveal">
+                        <button type="button" class="gallery-trigger gallery-trigger-portrait" data-lightbox-index="7"
+                            aria-label="Buka foto ukuran penuh: Wisuda S1 Informatika UIN Sunan Kalijaga">
+                            <img src="img/wisuda-uin.jpg" alt="Wisuda S1 Teknik Informatika UIN Sunan Kalijaga Yogyakarta"
+                                width="682" height="1024" loading="lazy" decoding="async"
+                                class="gallery-img gallery-img-top" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Kelulusan S1</span>
+                            <h3 class="gallery-title">Wisuda S1 Informatika UIN Sunan Kalijaga</h3>
+                            <p class="gallery-desc">Momen kelulusan resmi sarjana Teknik Informatika di Universitas
+                                Islam Negeri Sunan Kalijaga Yogyakarta.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-feature reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="8"
+                            aria-label="Buka foto ukuran penuh: Showcase Tim Capstone WisataPas">
+                            <img src="img/wisatapas-team.jpg" alt="Showcase tim capstone WisataPas Coding Camp 2025"
+                                width="1024" height="768" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Coding Camp 2025</span>
+                            <h3 class="gallery-title">Showcase Tim Capstone WisataPas</h3>
+                            <p class="gallery-desc">Dokumentasi bersama tim pengembang aplikasi rekomendasi wisata
+                                WisataPas pada program Coding Camp DBS Foundation.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item gallery-span-feature reveal">
+                        <button type="button" class="gallery-trigger" data-lightbox-index="9"
+                            aria-label="Buka foto ukuran penuh: Kolaborasi Daring Tim Capstone DentifyCare">
+                            <img src="img/bangkit-team.jpg" alt="Kolaborasi daring tim capstone Bangkit Academy 2024"
+                                width="1024" height="630" loading="lazy" decoding="async" class="gallery-img" />
+                        </button>
+                        <figcaption class="gallery-meta">
+                            <span class="gallery-cat mono">Bangkit Academy 2024</span>
+                            <h3 class="gallery-title">Kolaborasi Daring Tim Capstone DentifyCare</h3>
+                            <p class="gallery-desc">Koordinasi daring dan kolaborasi tim Cloud Computing proyek
+                                DentifyCare pada program Bangkit Academy.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-band section-surface">
+            <div class="container contact-layout">
+                <div class="contact-copy">
+                    <h2 class="section-title">Mari Berdiskusi atau Berkolaborasi</h2>
+                    <p class="section-intro">
+                        Terbuka untuk peluang kerja penuh waktu maupun proyek kolaborasi di bidang Cloud &amp; Backend
+                        Engineering, Fullstack Web Development, operasional teknis penyiaran acara, serta desain materi
+                        presentasi.
+                    </p>
+                    <div class="contact-actions">
+                        <a href="mailto:abdullahridho1034@gmail.com" class="btn-primary">Kirim Email ke Ridho</a>
+                        <button type="button" class="btn-secondary" data-copy-email="abdullahridho1034@gmail.com">
+                            <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span class="copy-btn-text">Salin Alamat Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <ul class="contact-list" aria-label="Kanal kontak langsung">
+                    <li>
+                        <a href="mailto:abdullahridho1034@gmail.com" class="contact-row">
+                            <span class="contact-channel">Email</span>
+                            <span class="contact-value mono">abdullahridho1034@gmail.com</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/abdullahridho" target="_blank" rel="noopener noreferrer"
+                            class="contact-row">
+                            <span class="contact-channel">LinkedIn</span>
+                            <span class="contact-value mono">linkedin.com/in/abdullahridho</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/Dw3ls" target="_blank" rel="noopener noreferrer"
+                            class="contact-row">
+                            <span class="contact-channel">GitHub</span>
+                            <span class="contact-value mono">github.com/Dw3ls</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://portofolio-abdullah-ridho.vercel.app" target="_blank" rel="noopener noreferrer"
+                            class="contact-row">
+                            <span class="contact-channel">Tautan Portofolio</span>
+                            <span class="contact-value mono">portofolio-abdullah-ridho.vercel.app</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 Abdullah Ridho Laksmana. Lulusan S1 Teknik Informatika UIN Sunan Kalijaga Yogyakarta.</p>
+            <a href="#hero" class="footer-top-link">Kembali ke atas</a>
+        </div>
+    </footer>
+
+    <dialog id="lightboxDialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightboxTitle">
+        <div class="lightbox-inner">
+            <div class="lightbox-topbar">
+                <span id="lightboxMeta" class="lightbox-meta mono"></span>
+                <form method="dialog">
+                    <button type="submit" class="btn-secondary lightbox-close" autofocus
+                        aria-label="Tutup pratinjau foto">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                        <span>Tutup</span>
+                    </button>
+                </form>
+            </div>
+            <div class="lightbox-stage">
+                <img id="lightboxImg" src="img/broadcast-tech.jpg" alt="" width="1024" height="575"
+                    loading="lazy" fetchpriority="low" class="lightbox-img" />
+            </div>
+            <div class="lightbox-footer">
+                <div class="lightbox-copy">
+                    <h1 id="lightboxTitle" class="lightbox-title"></h1>
+                    <p id="lightboxCaption" class="lightbox-caption"></p>
+                </div>
+                <div class="lightbox-nav">
+                    <button type="button" id="lightboxPrev" class="btn-secondary lightbox-nav-btn"
+                        aria-label="Foto sebelumnya">Sebelumnya</button>
+                    <button type="button" id="lightboxNext" class="btn-secondary lightbox-nav-btn"
+                        aria-label="Foto berikutnya">Berikutnya</button>
                 </div>
             </div>
         </div>
+    </dialog>
 
-        <!-- ===== ABOUT ===== -->
-        <section id="about">
-            <span class="section-label">01. Who Am I</span>
-            <h2 class="section-title">About Me</h2>
-            <p class="section-subtitle">Mengenal lebih dekat latar belakang, minat keahlian, dan dedikasi saya.</p>
-            <div class="about-grid">
-                <div class="about-text reveal-left">
-                    <p>
-                        Halo, saya <strong>Ridho (Abdullah Ridho Laksmana)</strong>, lulusan S1 Teknik Informatika <strong>UIN Sunan Kalijaga Yogyakarta</strong> sekaligus <em>Full Graduate</em> dari <strong>Bangkit Academy 2024</strong> (<em>Top 50 Product Track Capstone Team</em>) dan <strong>Coding Camp 2025 oleh DBS Foundation</strong> (terpilih 1 dari 2.500 peserta terbaik di antara 63.000+ pendaftar nasional).
-                    </p>
-                    <p>
-                        Saya memiliki keahlian dalam mengembangkan aplikasi web responsif, <strong>Progressive Web Apps (PWA)</strong>, dan <strong>RESTful API</strong> yang aman serta skalabel menggunakan ekosistem <strong>HTML5, CSS3, JavaScript (ES6+), Node.js, Hapi framework,</strong> dan <strong>Google Cloud Platform (GCP)</strong>, dengan pendekatan modern <strong>DevOps, Site Reliability Engineering (SRE)</strong>, dan kolaborasi terstruktur melalui Git/GitHub.
-                    </p>
-                    <p>
-                        Selain di bidang rekayasa perangkat lunak, saya berpengalaman lebih dari satu tahun sebagai <strong>Technical Operator Staff</strong> yang menangani produksi <em>live-streaming</em> hybrid dan online (vMix, OBS, Zoom, dan sistem audio-visual) berskala 500+ peserta dengan capaian <strong>zero downtime</strong>. Saya juga aktif sebagai freelancer profesional dalam pembuatan desain slide presentasi (PPT/Canva) interaktif, infografis, visual editing foto, serta penyusunan dan perapihan format dokumen secara akurat dan presisi.
-                    </p>
-                    <p>
-                        Dengan kemampuan <em>problem-solving</em> yang kritis dan komunikasi yang kolaboratif, saya siap memberikan solusi digital maupun kreatif berkualitas tinggi secara tepat waktu.
-                    </p>
-                    <div class="about-info-list">
-                        <div class="about-info-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span><strong>Lokasi:</strong> Yogyakarta / Indramayu, Indonesia</span>
-                        </div>
-                        <div class="about-info-item">
-                            <i class="fas fa-university"></i>
-                            <span><strong>Kampus:</strong> UIN Sunan Kalijaga Yogyakarta (Informatika)</span>
-                        </div>
-                        <div class="about-info-item">
-                            <i class="fas fa-id-card"></i>
-                            <span><strong>NIM:</strong> 22106050009</span>
-                        </div>
-                        <div class="about-info-item">
-                            <i class="fab fa-github"></i>
-                            <span><strong>GitHub:</strong> <a href="https://github.com/Dw3ls" target="_blank"
-                                    style="color:var(--clr-p1); font-weight:600;">github.com/Dw3ls</a></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-cards reveal-right">
-                    <div class="about-card">
-                        <div class="about-card-icon">☁️</div>
-                        <h4>Cloud Architecture & Backend</h4>
-                        <p>Membangun layanan cloud di GCP (Cloud Run, Cloud Build, Cloud Storage), RESTful API (Node.js, Hapi, Express), PWA, serta penerapan SRE dan DevOps.</p>
-                    </div>
-                    <div class="about-card">
-                        <div class="about-card-icon">🎥</div>
-                        <h4>Broadcast Tech & AV Operations</h4>
-                        <p>Mengoperasikan siaran hybrid skala besar (vMix, OBS, Zoom, audio routing, sound system) untuk konferensi internasional dengan capaian <strong>zero downtime</strong>.</p>
-                    </div>
-                    <div class="about-card">
-                        <div class="about-card-icon">🎨</div>
-                        <h4>Creative Design & Document Precision</h4>
-                        <p>Desain slide presentasi profesional (PPT/Canva), infografis informatif, photo editing, serta riset materi dan perapihan format dokumen akademik/bisnis.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== SKILLS ===== -->
-        <section id="skills">
-            <span class="section-label">02. What I Know</span>
-            <h2 class="section-title">Skills & Tech Stack</h2>
-            <p class="section-subtitle">Teknologi, tools, dan metodologi yang saya gunakan dalam pengembangan produk
-                digital.</p>
-            <div class="skills-grid">
-                <div class="skill-category reveal">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">☁️</div>
-                        <h3>Cloud & Infrastructure</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Google Cloud Platform</span>
-                        <span class="skill-tag">Cloud Run</span>
-                        <span class="skill-tag">Cloud Build</span>
-                        <span class="skill-tag">Cloud Storage</span>
-                        <span class="skill-tag">DevSecOps & SRE</span>
-                        <span class="skill-tag">Cloud Observability</span>
-                        <span class="skill-tag">Docker</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal" style="transition-delay:0.1s;">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">⚙️</div>
-                        <h3>Backend & API Development</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Hapi Framework</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">RESTful APIs</span>
-                        <span class="skill-tag">JavaScript (ES6+)</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Supabase (PostgreSQL)</span>
-                        <span class="skill-tag">SQLite / LibSQL</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal" style="transition-delay:0.2s;">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">🎨</div>
-                        <h3>Frontend & Web Apps</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Next.js</span>
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">Progressive Web Apps (PWA)</span>
-                        <span class="skill-tag">Vue.js</span>
-                        <span class="skill-tag">HTML5 / CSS3</span>
-                        <span class="skill-tag">Web Storage & Web APIs</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal" style="transition-delay:0.3s;">
-                    <div class="skill-cat-header">
-                        <div class="skill-cat-icon">🛠️</div>
-                        <h3>Broadcast, Creative & Tools</h3>
-                    </div>
-                    <div class="skill-tags">
-                        <span class="skill-tag">vMix & OBS Studio</span>
-                        <span class="skill-tag">Audio/Video Routing</span>
-                        <span class="skill-tag">PowerPoint & Canva</span>
-                        <span class="skill-tag">Infografis & Photo Editing</span>
-                        <span class="skill-tag">Git & GitHub</span>
-                        <span class="skill-tag">SmartPLS & SPSS</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== PROJECTS ===== -->
-        <section id="projects">
-            <span class="section-label">03. What I've Built</span>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">Daftar project terbaru dari repositori GitHub dan kolaborasi capstone program
-                prestisius.</p>
-            <div class="projects-grid">
-
-                <!-- 1. WisataPas (Coding Camp 2025 Capstone) -->
-                <div class="project-card reveal">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">🗺️</div>
-                            <div class="project-links">
-                                <a href="https://github.com/WisataPas" target="_blank" class="project-link"
-                                    title="WisataPas GitHub Org"><i class="fab fa-github"></i></a>
-                                <a href="https://github.com/WisataPas/WisataPas_Frontend" target="_blank"
-                                    class="project-link" title="Frontend Repo"><i class="fas fa-desktop"></i></a>
-                                <a href="https://github.com/WisataPas/WisataPas_Backend" target="_blank"
-                                    class="project-link" title="Backend Repo"><i class="fas fa-server"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured featured-gold"><i class="fas fa-star"></i> Featured · Coding Camp
-                            2025 Capstone</div>
-                        <h3 class="project-title">WisataPas</h3>
-                        <p class="project-desc">Platform web pencarian dan rekomendasi destinasi pariwisata di seluruh
-                            Indonesia berbasis AI. Dilengkapi pencarian sesuai preferensi, peta lokasi interaktif,
-                            fitur simpan favorit, autentikasi JWT, serta integrasi API serverless dan model Machine
-                            Learning.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">JavaScript (ES6+)</span>
-                            <span class="tech-pill">Webpack</span>
-                            <span class="tech-pill">Leaflet.js</span>
-                            <span class="tech-pill">Supabase & JWT</span>
-                            <span class="tech-pill">FastAPI / TensorFlow</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. DentifyCare (Bangkit Capstone Top 50) -->
-                <div class="project-card reveal" style="transition-delay:0.1s;">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">🦷</div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dentifycare/Dentifycare-Cloud-Computing" target="_blank"
-                                    class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-                                <a href="https://youtu.be/NMxorV-4k3U" target="_blank" class="project-link"
-                                    title="Demo Video"><i class="fab fa-youtube"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured featured-accent"><i class="fas fa-medal"></i> Top 50 · Bangkit
-                            Capstone 2024</div>
-                        <h3 class="project-title">DentifyCare</h3>
-                        <p class="project-desc">Platform healthcare mobile berbasis AI yang menghubungkan co-asisten
-                            dokter gigi dengan pasien. Berperan sebagai Cloud Computing Lead dalam merancang dan
-                            men-deploy container layanan API serta model ML di Google Cloud Platform.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">Google Cloud Platform</span>
-                            <span class="tech-pill">Cloud Run</span>
-                            <span class="tech-pill">Cloud Build</span>
-                            <span class="tech-pill">Cloud Storage</span>
-                            <span class="tech-pill">Docker</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Family Tree App (Dw3ls) -->
-                <div class="project-card reveal" style="transition-delay:0.2s;">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">🌳</div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dw3ls/family-tree-app" target="_blank" class="project-link"
-                                    title="GitHub"><i class="fab fa-github"></i></a>
-                                <a href="https://family-tree-app-king-aoi.vercel.app" target="_blank"
-                                    class="project-link" title="Live Website"><i
-                                        class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured"><i class="fas fa-globe"></i> Fullstack · Live Production</div>
-                        <h3 class="project-title">Interactive Family Tree App</h3>
-                        <p class="project-desc">Aplikasi web visualisasi silsilah pohon keluarga interaktif berbasis
-                            graf React Flow dan kalkulator hubungan kekerabatan lintas generasi otomatis, didukung
-                            database SQLite/LibSQL serta sinkronisasi cloud Supabase.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">Next.js 14</span>
-                            <span class="tech-pill">TypeScript</span>
-                            <span class="tech-pill">React Flow</span>
-                            <span class="tech-pill">Tailwind CSS</span>
-                            <span class="tech-pill">SQLite / LibSQL</span>
-                            <span class="tech-pill">Supabase</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. BUSANA Single Brand E-Commerce (Dw3ls) -->
-                <div class="project-card reveal">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">🛍️</div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dw3ls/e-commers_single_brand" target="_blank"
-                                    class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured"><i class="fas fa-code-branch"></i> Fullstack E-Commerce · Next.js 16
-                        </div>
-                        <h3 class="project-title">BUSANA — Apparel E-Commerce</h3>
-                        <p class="project-desc">Platform toko daring minimalis modern untuk busana single-brand dengan
-                            katalog produk responsif, pengelolaan state keranjang belanja (Zustand), serta integrasi
-                            autentikasi dan database Supabase.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">Next.js 16</span>
-                            <span class="tech-pill">React 19</span>
-                            <span class="tech-pill">TypeScript</span>
-                            <span class="tech-pill">Tailwind CSS v4</span>
-                            <span class="tech-pill">Supabase</span>
-                            <span class="tech-pill">Zustand</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. News Web Portal (Dw3ls) -->
-                <div class="project-card reveal" style="transition-delay:0.1s;">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">📰</div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dw3ls/News-web" target="_blank" class="project-link"
-                                    title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured"><i class="fas fa-newspaper"></i> Web Portal · Next.js SSR</div>
-                        <h3 class="project-title">Modern News Portal</h3>
-                        <p class="project-desc">Aplikasi web portal berita dinamis dengan render halaman server-side
-                            (SSR) Next.js, editor artikel kaya fitur menggunakan TipTap Rich Text Editor, dukungan dark
-                            mode, serta database Supabase.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">Next.js 16</span>
-                            <span class="tech-pill">React 19</span>
-                            <span class="tech-pill">TypeScript</span>
-                            <span class="tech-pill">Tailwind CSS v4</span>
-                            <span class="tech-pill">Supabase</span>
-                            <span class="tech-pill">TipTap Editor</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Express REST API Backend (Dw3ls) -->
-                <div class="project-card reveal" style="transition-delay:0.2s;">
-                    <div class="project-header">
-                        <div class="project-header-top">
-                            <div class="project-icon">⚡</div>
-                            <div class="project-links">
-                                <a href="https://github.com/Dw3ls/express-main" target="_blank" class="project-link"
-                                    title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                        <div class="project-featured"><i class="fas fa-server"></i> Backend Service · Architecture</div>
-                        <h3 class="project-title">Express REST API Backend</h3>
-                        <p class="project-desc">Backend service RESTful API modular yang dirancang untuk mendukung
-                            skalabilitas tinggi, validasi request yang ketat, dan integrasi mudah ke berbagai klien
-                            antarmuka.</p>
-                    </div>
-                    <div class="project-footer">
-                        <div class="project-tech-stack">
-                            <span class="tech-pill">Node.js</span>
-                            <span class="tech-pill">Express.js</span>
-                            <span class="tech-pill">REST API</span>
-                            <span class="tech-pill">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ===== ACTIVITIES & GALLERY ===== -->
-        <section id="gallery">
-            <span class="section-label">04. Activities & Documentation</span>
-            <h2 class="section-title">Dokumentasi & Galeri Aktivitas</h2>
-            <p class="section-subtitle">Rekaman visual peran teknis, kegiatan akademik, laboratorium, dan kebersamaan di
-                kampus.</p>
-            <div class="gallery-grid">
-
-                <!-- 1. Broadcast Tech -->
-                <div class="gallery-card reveal">
-                    <div class="gallery-img-wrap">
-                        <img src="img/broadcast-tech.jpg" alt="Technical Operator & Broadcast Setup"
-                            class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Technical Operator</span>
-                        <h4 class="gallery-title">Operasional Live-Streaming</h4>
-                        <p class="gallery-caption">Eksekusi produksi penyiaran hybrid menggunakan OBS/vMix dan perangkat
-                            audio-visual di lingkungan FST UIN Sunan Kalijaga.</p>
-                    </div>
-                </div>
-
-                <!-- 2. Coding Session -->
-                <div class="gallery-card reveal" style="transition-delay:0.1s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/coding-session.jpg" alt="Software Development & Coding" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Daily Activity</span>
-                        <h4 class="gallery-title">Pengembangan & Pemrograman</h4>
-                        <p class="gallery-caption">Sesi pengerjaan proyek pengembangan aplikasi web dan persiapan teknis
-                            kegiatan operasional.</p>
-                    </div>
-                </div>
-
-                <!-- 3. Lab Coordination -->
-                <div class="gallery-card reveal" style="transition-delay:0.2s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/lab-coordination.jpg" alt="Lab Ops & Event Coordination" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Technical Coordination</span>
-                        <h4 class="gallery-title">Koordinasi Siaran & Acara</h4>
-                        <p class="gallery-caption">Koordinasi langsung bersama tim acara dan pemantauan perangkat siaran
-                            selama kegiatan berlangsung.</p>
-                    </div>
-                </div>
-
-                <!-- 4. FST Community -->
-                <div class="gallery-card reveal" style="transition-delay:0.3s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/fst-community.jpg" alt="Fakultas Sains dan Teknologi Community"
-                            class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Campus Life</span>
-                        <h4 class="gallery-title">FST UIN Sunan Kalijaga</h4>
-                        <p class="gallery-caption">Dokumentasi kebersamaan bersama rekan mahasiswa dan panitia kegiatan
-                            di gedung Fakultas Sains dan Teknologi.</p>
-                    </div>
-                </div>
-
-                <!-- 5. Academic Seminar -->
-                <div class="gallery-card reveal">
-                    <div class="gallery-img-wrap">
-                        <img src="img/academic-seminar.jpg" alt="Academic Seminar & Meeting" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Fakultas & Akademik</span>
-                        <h4 class="gallery-title">Kegiatan Fakultas & Dosen</h4>
-                        <p class="gallery-caption">Dokumentasi bersama jajaran dosen dan rekan tim kegiatan di ruang
-                            pertemuan fakultas.</p>
-                    </div>
-                </div>
-
-                <!-- 6. Auditorium Presentation -->
-                <div class="gallery-card reveal" style="transition-delay:0.1s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/auditorium-event.jpg" alt="Auditorium Presentation & Event" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Campus Event</span>
-                        <h4 class="gallery-title">Tim Operasional Acara Resmi</h4>
-                        <p class="gallery-caption">Dokumentasi bersama rekan kepanitiaan dan tim teknis pada acara
-                            resmi di auditorium kampus.</p>
-                    </div>
-                </div>
-
-                <!-- 7. Cultural Celebration -->
-                <div class="gallery-card reveal" style="transition-delay:0.2s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/cultural-event.jpg" alt="Cultural Attire Celebration" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Campus Gathering</span>
-                        <h4 class="gallery-title">Kegiatan Berbusana Adat & Batik</h4>
-                        <p class="gallery-caption">Kebersamaan bersama rekan kegiatan kampus dalam balutan busana
-                            tradisional dan batik.</p>
-                    </div>
-                </div>
-
-                <!-- 8. Wisuda S1 UIN Sunan Kalijaga -->
-                <div class="gallery-card reveal">
-                    <div class="gallery-img-wrap">
-                        <img src="img/wisuda-uin.jpg" alt="Wisuda S1 Informatika UIN Sunan Kalijaga" class="gallery-img" style="object-position: center 20%;" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Kelulusan S1</span>
-                        <h4 class="gallery-title">Wisuda S1 UIN Sunan Kalijaga</h4>
-                        <p class="gallery-caption">Momen kelulusan resmi sarjana Teknik Informatika di Universitas Islam Negeri Sunan Kalijaga Yogyakarta.</p>
-                    </div>
-                </div>
-
-                <!-- 9. WisataPas Team Showcase -->
-                <div class="gallery-card reveal" style="transition-delay:0.1s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/wisatapas-team.jpg" alt="WisataPas Capstone Team Coding Camp 2025" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Coding Camp 2025</span>
-                        <h4 class="gallery-title">WisataPas Capstone Team</h4>
-                        <p class="gallery-caption">Showcase aplikasi web rekomendasi wisata cerdas bersama tim pengembang Coding Camp DBS Foundation.</p>
-                    </div>
-                </div>
-
-                <!-- 10. Bangkit Academy Capstone Team -->
-                <div class="gallery-card reveal" style="transition-delay:0.2s;">
-                    <div class="gallery-img-wrap">
-                        <img src="img/bangkit-team.jpg" alt="Bangkit Academy Capstone Cohort" class="gallery-img" />
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-badge">Bangkit Academy 2024</span>
-                        <h4 class="gallery-title">Bangkit Capstone Team</h4>
-                        <p class="gallery-caption">Koordinasi daring dan kolaborasi tim Capstone Cloud Computing DentifyCare inkubasi Google, GoTo, & Traveloka.</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ===== EDUCATION & EXPERIENCE ===== -->
-        <section id="education">
-            <span class="section-label">05. My Journey</span>
-            <h2 class="section-title">Experience & Education</h2>
-            <p class="section-subtitle">Perjalanan akademis, peran profesional, dan sertifikasi keahlian yang telah
-                diraih.</p>
-
-            <div class="edu-grid">
-                <!-- Timeline -->
-                <div>
-                    <h3
-                        style="font-size:1.05rem;font-weight:700;color:var(--clr-muted);margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:1px;">
-                        💼 Experience & Education</h3>
-                    <div class="timeline">
-
-                        <!-- 1. Technical Operator Staff -->
-                        <div class="timeline-item reveal">
-                            <div class="tl-icon">TO</div>
-                            <span class="timeline-badge-pill">Zero Downtime Achieved</span>
-                            <div class="timeline-date">Agt 2025 — Agt 2026 · 1 Thn</div>
-                            <div class="timeline-title">Technical Operator Staff & Broadcast Tech</div>
-                            <div class="timeline-org">UIN Sunan Kalijaga Yogyakarta · On-Site & Hybrid</div>
-                            
-                            <div class="timeline-events-box">
-                                <div class="timeline-events-title"><i class="fas fa-video"></i> Event Produksi yang Ditangani:</div>
-                                <div class="timeline-chips">
-                                    <span class="event-chip">SOMPEM FST 2025 <span>(500+ Peserta)</span></span>
-                                    <span class="event-chip">The 7th ICSE 2025 <span>(100+ Peserta)</span></span>
-                                    <span class="event-chip">The 4th ISP 2025 <span>(25+ Internasional)</span></span>
-                                    <span class="event-chip">The 5th ISP 2026 <span>(25+ Internasional)</span></span>
-                                    <span class="event-chip">Dies Natalis 22th FST 2026 <span>(150+ Peserta)</span></span>
-                                    <span class="event-chip">Workshop Internal FST <span>(50+ Peserta)</span></span>
-                                </div>
-                            </div>
-
-                            <ul class="timeline-bullets">
-                                <li>Mengeksekusi penyiaran <em>live-streaming hybrid</em> dan <em>full-online</em> untuk berbagai agenda formal tingkat fakultas/universitas, menghasilkan siaran visual dan audio berdefinisi tinggi yang mulus bagi audiens menggunakan vMix, OBS Studio, Zoom, dan sistem multicamera.</li>
-                                <li>Mengintegrasikan infrastruktur perangkat lunak dengan konfigurasi perangkat keras secara presisi (sound system, video capture card, audio mixer, PC broadcast, dan wireless devices), memastikan kualitas output maksimal dan mempertahankan rekam jejak <strong>zero downtime</strong> selama acara berlangsung.</li>
-                                <li>Berkolaborasi intensif bersama Show Director dan tim pengarah acara untuk menyelaraskan isyarat teknis (<em>technical cues</em>) sesuai rundown, serta mengeksekusi <em>real-time troubleshooting</em> secara cepat dalam hitungan menit untuk menjaga profesionalitas acara.</li>
-                            </ul>
-                            <img src="img/broadcast-tech.jpg" alt="Broadcast Tech Setup" class="timeline-thumb" />
-                        </div>
-
-                        <!-- 2. Coding Camp DBS Foundation -->
-                        <div class="timeline-item reveal" style="transition-delay:0.1s;">
-                            <div class="tl-icon">CC</div>
-                            <span class="timeline-badge-pill">Full Graduate · Top 3.9%</span>
-                            <div class="timeline-date">Feb 2025 — Jul 2025 · 6 Bln</div>
-                            <div class="timeline-title">Front End–Back End Cohort</div>
-                            <div class="timeline-org">Coding Camp powered by DBS Foundation · Jarak Jauh</div>
-                            <ul class="timeline-bullets">
-                                <li>Terpilih sebagai <strong>1 dari 2.500 peserta terbaik dari 63.000+ pendaftar</strong> (374 universitas di Indonesia) dan lulus penuh (<em>Full Graduate</em>) dengan total <strong>910 jam pelatihan intensif</strong>.</li>
-                                <li>Menguasai kurikulum Front-End & Back-End (371 jam) meliputi HTML5, CSS3, modern JavaScript (ES6+), Git/GitHub, Web Storage, RESTful API Node.js & Hapi framework, Web APIs, dan Progressive Web Apps (PWA).</li>
-                                <li>Menyelesaikan Capstone Project selama 250 jam dengan skor <strong>95,6 / 100</strong> dalam membangun solusi aplikasi web pariwisata cerdas berbasis AI (<a href="https://github.com/WisataPas" target="_blank" style="color:var(--clr-p1); font-weight:600;">WisataPas</a>).</li>
-                                <li>Menuntaskan 289 jam pelatihan <em>Soft Skills & Career Development</em> (skor: <strong>93,2 / 100</strong>) mencakup komunikasi profesional, networking lintas talenta, literasi finansial, dan bahasa Inggris bisnis.</li>
-                            </ul>
-                            <img src="img/wisatapas-team.jpg" alt="WisataPas Capstone Team - Coding Camp 2025" class="timeline-thumb" />
-                        </div>
-
-                        <!-- 3. Bangkit Academy Google -->
-                        <div class="timeline-item reveal" style="transition-delay:0.2s;">
-                            <div class="tl-icon">BC</div>
-                            <span class="timeline-badge-pill">Top 50 Capstone · 900+ Jam</span>
-                            <div class="timeline-date">Sep 2024 — Feb 2025 · 6 Bln</div>
-                            <div class="timeline-title">Cloud Computing Cohort</div>
-                            <div class="timeline-org">Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka · Jarak Jauh</div>
-                            <ul class="timeline-bullets">
-                                <li>Lulus secara penuh (<em>Full Graduate</em>) dari program pelatihan teknologi intensif lebih dari <strong>900 jam</strong> yang diselenggarakan oleh Google dengan spesialisasi Cloud Computing.</li>
-                                <li>Merancang, mengembangkan, dan melakukan deployment RESTful API serta arsitektur <em>cloud-native</em> modern menggunakan Google Cloud Platform (Cloud Run, Cloud Build, Cloud Storage), Docker, dan Node.js.</li>
-                                <li>Mengeksekusi Capstone Project akhir selama 212 jam (<a href="https://github.com/Dentifycare/Dentifycare-Cloud-Computing" target="_blank" style="color:var(--clr-p1); font-weight:600;">DentifyCare</a>) yang berhasil terpilih masuk <strong>Top 50 Product Track Capstone Team</strong> se-Indonesia dengan menerapkan standar DevOps, Site Reliability Engineering (SRE), dan Applied Machine Learning.</li>
-                            </ul>
-                            <img src="img/bangkit-team.jpg" alt="Bangkit Academy Capstone Team" class="timeline-thumb" />
-                        </div>
-
-                        <!-- 4. Freelance Creative & Digital Presentation -->
-                        <div class="timeline-item reveal" style="transition-delay:0.3s;">
-                            <div class="tl-icon">FL</div>
-                            <span class="timeline-badge-pill">Freelance Services</span>
-                            <div class="timeline-date">2024 — Sekarang</div>
-                            <div class="timeline-title">Freelance Creative & Digital Specialist</div>
-                            <div class="timeline-org">Self-Employed · Klien Akademik & Profesional</div>
-                            <ul class="timeline-bullets">
-                                <li>Menyusun dan mendesain slide presentasi interaktif (PowerPoint & Canva) dengan tata letak (<em>layout</em>) visual yang estetik, hierarki terstruktur, dan tipografi rapi untuk keperluan seminar akademik maupun bisnis.</li>
-                                <li>Membantu klien dalam riset materi mendalam, pengolahan & visualisasi data, serta penyusunan dan perapihan format dokumen (<em>formatting</em>) secara akurat dan presisi.</li>
-                                <li>Membuat desain infografis informatif, penyuntingan foto (<em>photo editing / retouching</em>), serta aset grafis digital dengan manajemen multi-proyek (<em>multitasking</em>) yang terorganisir dan selesai tepat waktu.</li>
-                            </ul>
-                        </div>
-
-                        <!-- 5. S1 Teknik Informatika -->
-                        <div class="timeline-item reveal" style="transition-delay:0.4s;">
-                            <div class="tl-icon">S1</div>
-                            <span class="timeline-badge-pill">Fresh Graduate</span>
-                            <div class="timeline-date">2022 — 2026</div>
-                            <div class="timeline-title">S1 Teknik Informatika</div>
-                            <div class="timeline-org">UIN Sunan Kalijaga Yogyakarta · Fakultas Sains dan Teknologi</div>
-                            <ul class="timeline-bullets">
-                                <li>Lulusan S1 Teknik Informatika. Riset Skripsi: Evaluasi E-Learning Dicoding Academy menggunakan DeLone & McLean Model dengan analisis struktural SmartPLS dan SPSS.</li>
-                                <li>Aktif dalam kegiatan komputasi awan, broadcast teknis kampus, dan komunitas developer universitas.</li>
-                            </ul>
-                            <img src="img/wisuda-uin.jpg" alt="Wisuda S1 Informatika UIN Sunan Kalijaga" class="timeline-thumb" style="object-position: center 20%;" />
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Certifications -->
-                <div>
-                    <h3
-                        style="font-size:1.05rem;font-weight:700;color:var(--clr-muted);margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:1px;">
-                        🏆 Certifications & Badges</h3>
-                    <div class="cert-grid">
-                        <div class="cert-card reveal">
-                            <div class="cert-icon">💎</div>
-                            <div>
-                                <div class="cert-title">GCP Diamond League</div>
-                                <div class="cert-issuer">Google Cloud Skills Boost · 40,575 Points</div>
-                            </div>
-                            <span class="cert-badge">Diamond</span>
-                        </div>
-                        <div class="cert-card reveal" style="transition-delay:0.1s;">
-                            <div class="cert-icon">🎓</div>
-                            <div>
-                                <div class="cert-title">Coding Camp 2025 Completion</div>
-                                <div class="cert-issuer">DBS Foundation · Front End–Back End Cohort</div>
-                            </div>
-                            <span class="cert-badge">Graduated</span>
-                        </div>
-                        <div class="cert-card reveal" style="transition-delay:0.15s;">
-                            <div class="cert-icon">🚀</div>
-                            <div>
-                                <div class="cert-title">Bangkit Academy 2024 Completion</div>
-                                <div class="cert-issuer">Cloud Computing Path · Batch 2 2024</div>
-                            </div>
-                            <span class="cert-badge">Graduated</span>
-                        </div>
-                        <div class="cert-card reveal" style="transition-delay:0.2s;">
-                            <div class="cert-icon">☁️</div>
-                            <div>
-                                <div class="cert-title">Cloud Run Application Development</div>
-                                <div class="cert-issuer">Google Cloud · Dec 2024</div>
-                            </div>
-                            <span class="cert-badge">Verified</span>
-                        </div>
-                        <div class="cert-card reveal" style="transition-delay:0.25s;">
-                            <div class="cert-icon">🛡️</div>
-                            <div>
-                                <div class="cert-title">Google Cloud DevSecOps</div>
-                                <div class="cert-issuer">Google Cloud Skills Boost</div>
-                            </div>
-                            <span class="cert-badge">Verified</span>
-                        </div>
-                        <div class="cert-card reveal" style="transition-delay:0.3s;">
-                            <div class="cert-icon">📊</div>
-                            <div>
-                                <div class="cert-title">Cloud Observability & Monitoring</div>
-                                <div class="cert-issuer">Google Cloud Skills Boost</div>
-                            </div>
-                            <span class="cert-badge">Verified</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== CONTACT ===== -->
-        <section id="contact">
-            <span class="section-label">06. Get In Touch</span>
-            <h2 class="section-title">Let's Work Together</h2>
-            <p class="section-subtitle">Tertarik berkolaborasi dalam project cloud, backend development, atau
-                mendiskusikan peluang kerja? Silakan hubungi saya!</p>
-            <div class="contact-grid">
-                <a href="https://www.linkedin.com/in/abdullahridho" target="_blank" class="contact-card reveal">
-                    <i class="fab fa-linkedin-in"></i>
-                    <span>LinkedIn</span>
-                    <small>in/abdullahridho</small>
-                </a>
-                <a href="https://github.com/Dw3ls" target="_blank" class="contact-card reveal"
-                    style="transition-delay:0.1s;">
-                    <i class="fab fa-github"></i>
-                    <span>GitHub</span>
-                    <small>@Dw3ls</small>
-                </a>
-                <a href="mailto:abdullahridho1034@gmail.com" class="contact-card reveal" style="transition-delay:0.2s;">
-                    <i class="fas fa-envelope"></i>
-                    <span>Email</span>
-                    <small>abdullahridho1034@gmail.com</small>
-                </a>
-            </div>
-            <div class="contact-cta reveal">
-                <a href="mailto:abdullahridho1034@gmail.com"><i class="fas fa-paper-plane"></i> Kirim Pesan Email</a>
-            </div>
-        </section>
-
-    </div>
-
-    <footer>
-        <p>Dibuat dengan ❤️ oleh <strong>Abdullah Ridho Laksmana</strong> · 2026</p>
-        <p style="margin-top:0.35rem;">Informatics · UIN Sunan Kalijaga Yogyakarta · Cloud Computing & Fullstack
-            Enthusiast</p>
-    </footer>
-
-    <!-- External JavaScript -->
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
